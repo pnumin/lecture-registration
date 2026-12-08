@@ -1,0 +1,31 @@
+.loginForm { margin-top: 1.5rem; }
+.kakao { width: 100%; background: var(--kakao); color: #191919; }
+.kakao:hover { background: #f4db00; }
+.bubble { position: relative; width: 17px; height: 13px; border-radius: 50%; background: currentColor; }
+.bubble::after { content: ""; position: absolute; inset: auto auto -2px 2px; border: 4px solid transparent; border-left-color: currentColor; transform: rotate(12deg); }
+.notice { margin-top: 1rem; padding: .75rem .85rem; border: 1px solid var(--line); background: #f5f6ef; border-radius: 9px; }
+.back { display: inline-block; margin-top: 1.25rem; font-size: .88rem; text-underline-offset: .2em; }
+.account { color: var(--muted); padding-top: 1rem; font-size: .875rem; }
+.account code { display: block; padding-block: .35rem; color: var(--ink); }
+.switchAccount { margin-top: .75rem; }
+.dashboard { margin-block: clamp(1.5rem, 6vw, 5rem); }
+.dashboardHeader { display: flex; justify-content: space-between; align-items: center; gap: .65rem; margin-bottom: 1.4rem; }
+.dashboardHeader h1 { font-size: clamp(1.5rem, 5.2vw, 3rem); letter-spacing: -.065em; line-height: 1.2; }
+.dashboardHeader p { margin-top: .35rem; }
+.dashboardHeader form { flex: none; }
+.roster { padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+.summary { display: flex; justify-content: space-between; align-items: center; gap: .7rem; margin-bottom: .85rem; }
+.summary h2 { font-size: 1.2rem; }
+.summary p { color: var(--muted); }
+.summary strong { margin-right: .2em; color: var(--ink); font-size: 1.65rem; font-variant-numeric: tabular-nums; }
+.table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
+.table th, .table td { padding: .55rem .45rem; border-bottom: 1px solid var(--line); }
+.table th { color: var(--muted); font-size: .85rem; }
+.table th:nth-child(1) { width: 22%; }
+.table th:nth-child(2) { width: 30%; }
+.table th:nth-child(3) { width: 48%; }
+.table time { font-size: .875em; font-variant-numeric: tabular-nums; }
+.empty { padding: 1.25rem 0 .5rem; color: var(--muted); border-top: 1px solid var(--line); }
+.pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pagination a { padding: .5rem; color: var(--ink); }
+@media (max-width: 400px) { .dashboardHeader .button { padding-inline: .6rem; } .table td { font-size: .91rem; } }
