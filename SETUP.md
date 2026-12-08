@@ -167,10 +167,21 @@ npm run build
 3. [Vercel Dashboard](https://vercel.com/dashboard)에서 **Add New → Project**를 선택하고 해당 저장소를 가져옵니다. Root Directory는 이 프로젝트의 `package.json`이 있는 폴더, Framework Preset은 **Next.js**로 지정합니다.
 4. Node.js 버전은 프로젝트의 `package.json`에 지정한 24.x를 사용합니다. 프로젝트 설정의 **Node.js Version**도 확인합니다. [Vercel Node.js 버전](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
 5. Vercel의 **Settings → Environment Variables**에서 운영 Supabase URL과 두 API 키, `ACTIVE_LECTURE_ID`를 **Production**에 등록합니다. `SUPABASE_SECRET_KEY`는 민감한 값으로 관리합니다. 운영 주소가 아직 정해지지 않았다면 `APP_URL`을 비워 두고 첫 배포를 진행합니다. 담당자 로그인은 운영 주소를 등록한 뒤 사용할 수 있습니다. [Vercel 환경 변수](https://vercel.com/docs/environment-variables)
-6. 첫 배포가 끝나면 **Settings → Domains**에서 운영 주소를 확인합니다. **Settings → Environment Variables**의 **Production**에 `APP_URL`을 추가하거나 수정합니다. 값은 `https://lecture-example.vercel.app`처럼 경로 없이 입력합니다. 배포 후 환경 변수를 추가하거나 수정했다면 **Deployments**에서 **Redeploy**를 실행합니다.
-7. 운영 Supabase의 **Authentication → URL Configuration**에서 **Site URL**을 Vercel의 `APP_URL`과 같은 운영 주소로 지정합니다. **Redirect URLs**에는 운영 주소에 `/auth/callback`을 붙인 주소(예: `https://lecture-example.vercel.app/auth/callback`)를 추가합니다.
-8. 미리보기에서 검증하려면 **Preview**에는 테스트용 Supabase 값만 지정합니다. 카카오 로그인까지 확인하려면 고정 미리보기 주소를 사용하고, 미리보기 주소와 일치하는 `APP_URL` 및 테스트 프로젝트의 리디렉션 URL을 설정합니다.
-9. 카카오 로그인으로 담당자 승인을 완료하고 아래 7절 체크를 통과하면 학생용 주소를 공유합니다. 학생에게는 주소 끝이 `/`인 신청 화면을 제공합니다.
+
+### 배포 후 수정
+
+1. Vercel의 **Settings → Domains**에서 운영 주소를 확인합니다. 아래 예시의 `https://lecture-example.vercel.app`은 실제 운영 주소로 바꿉니다.
+
+   | 설정 위치 | 항목 | 입력할 주소 |
+   | --- | --- | --- |
+   | Vercel **Settings → Environment Variables → Production** | `APP_URL` | `https://lecture-example.vercel.app` |
+   | 운영 Supabase **Authentication → URL Configuration** | **Site URL** | `https://lecture-example.vercel.app` |
+   | 운영 Supabase **Authentication → URL Configuration** | **Redirect URLs** | `https://lecture-example.vercel.app/auth/callback` 추가 |
+
+2. 같은 Supabase 프로젝트를 계속 사용한다면 Kakao Developers의 **앱 → 플랫폼 키 → REST API 키 → 카카오 로그인 Redirect URI**에는 기존 Supabase 콜백 주소 `https://<프로젝트-ref>.supabase.co/auth/v1/callback`을 유지합니다. 운영용 Supabase 프로젝트를 별도로 만들었다면 해당 프로젝트의 **Kakao 공급자 설정**에 표시된 **Callback URL**을 등록합니다.
+3. Vercel에서 `APP_URL`을 추가하거나 수정했으면 **Deployments → Redeploy**를 실행합니다. 재배포가 끝나면 운영 주소의 `/admin/login`에서 카카오 로그인을 확인합니다.
+4. 미리보기에서 검증하려면 **Preview**에는 테스트용 Supabase 값만 지정합니다. 카카오 로그인까지 확인하려면 고정 미리보기 주소를 사용하고, 미리보기 주소와 일치하는 `APP_URL` 및 테스트 프로젝트의 리디렉션 URL을 설정합니다.
+5. 카카오 로그인으로 담당자 승인을 완료하고 아래 7절 체크를 통과하면 학생용 주소를 공유합니다. 학생에게는 주소 끝이 `/`인 신청 화면을 제공합니다.
 
 ## 6. 담당자 승인과 권한 회수
 
